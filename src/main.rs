@@ -1,5 +1,7 @@
 use clap::{Parser, Subcommand};
 
+mod commands;
+
 #[derive(Parser)]
 #[command(name = "swarmy", about = "A Swiss Army Knife version for developers")]
 struct Cli {
@@ -11,15 +13,19 @@ struct Cli {
 enum Commands {
     /// Say hello world
     Hello,
+
+    /// Generate UUIDs
+    Uuid(commands::uuid::UuidArgs),
 }
 
 fn main() {
     let cli = Cli::parse();
-    let result: Result<(), String> = match cli.command {
+    let result = match cli.command {
         Commands::Hello => {
             println!("Hello, world!");
             Ok(())
         }
+        Commands::Uuid(args) => commands::uuid::run(args),
     };
 
     if let Err(e) = result {
