@@ -16,6 +16,9 @@ enum Commands {
 
     /// Generate UUIDs
     Uuid(commands::uuid::UuidArgs),
+
+    /// Convert any number into Roman numeral or vice versa
+    Roman(commands::roman::RomanArgs),
 }
 
 fn main() {
@@ -26,6 +29,7 @@ fn main() {
             Ok(())
         }
         Commands::Uuid(args) => commands::uuid::run(args),
+        Commands::Roman(args) => commands::roman::run(args),
     };
 
     if let Err(e) = result {
