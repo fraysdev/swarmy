@@ -10,6 +10,10 @@ md5 = "0.8.0"
 sha2 = "0.11.0"
 ulid = "1.2.1"
 
+[dependencies.rand]
+version = "0.10.1"
+features = ["thread_rng"]
+
 [dependencies.clap]
 version = "4.6.1"
 features = ["derive"]

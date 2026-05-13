@@ -615,6 +615,7 @@ dependencies = [
  "clap",
  "hex",
  "md5",
+ "rand 0.10.1",
  "sha2",
  "ulid",
  "uuid",
