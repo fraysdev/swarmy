@@ -2,7 +2,7 @@ use anyhow::{Result, bail};
 use clap::{Args, Subcommand, ValueEnum};
 use uuid::Uuid;
 
-/// Generate UUIDs
+/// Generate Universally Unique Identifier (UUID)s
 #[derive(Args)]
 pub struct UuidArgs {
     #[command(subcommand)]

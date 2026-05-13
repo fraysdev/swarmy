@@ -14,6 +14,7 @@ enum Commands {
     /// Print "Hello, world!"
     Hello,
     Hash(commands::hash::HashArgs),
+    Ulid(commands::ulid::UlidArgs),
     Uuid(commands::uuid::UuidArgs),
     Roman(commands::roman::RomanArgs),
 }
@@ -26,6 +27,7 @@ fn main() {
             Ok(())
         }
         Commands::Hash(args) => commands::hash::run(args),
+        Commands::Ulid(args) => commands::ulid::run(args),
         Commands::Uuid(args) => commands::uuid::run(args),
         Commands::Roman(args) => commands::roman::run(args),
     };
