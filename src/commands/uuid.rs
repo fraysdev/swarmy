@@ -2,6 +2,7 @@ use anyhow::{Result, bail};
 use clap::{Args, Subcommand, ValueEnum};
 use uuid::Uuid;
 
+/// Generate UUIDs
 #[derive(Args)]
 pub struct UuidArgs {
     #[command(subcommand)]

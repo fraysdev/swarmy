@@ -11,16 +11,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Say hello world
+    /// Print "Hello, world!"
     Hello,
-
-    /// Hash a message into fixed-size values
     Hash(commands::hash::HashArgs),
-
-    /// Generate UUIDs
     Uuid(commands::uuid::UuidArgs),
-
-    /// Convert any number into Roman numeral or vice versa
     Roman(commands::roman::RomanArgs),
 }
 

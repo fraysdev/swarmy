@@ -2,6 +2,7 @@ use anyhow::Result;
 use clap::{Args, ValueEnum};
 use sha2::Digest;
 
+/// Convert a text or message into hash text
 #[derive(Args)]
 pub struct HashArgs {
     /// Hash functions
