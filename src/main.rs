@@ -1,6 +1,7 @@
 use clap::{Parser, Subcommand};
 
 mod commands;
+mod core;
 
 #[derive(Parser)]
 #[command(name = "swarmy", about = "A Swiss Army Knife version for developers")]
@@ -13,6 +14,9 @@ struct Cli {
 enum Commands {
     /// Say hello world
     Hello,
+
+    /// Hash a message into fixed-size values
+    Hash(commands::hash::HashArgs),
 
     /// Generate UUIDs
     Uuid(commands::uuid::UuidArgs),
@@ -28,6 +32,7 @@ fn main() {
             println!("Hello, world!");
             Ok(())
         }
+        Commands::Hash(args) => commands::hash::run(args),
         Commands::Uuid(args) => commands::uuid::run(args),
         Commands::Roman(args) => commands::roman::run(args),
     };
