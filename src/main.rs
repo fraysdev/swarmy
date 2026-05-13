@@ -11,8 +11,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Print "Hello, world!"
-    Hello,
+    Hello(commands::hello::HelloArgs),
     Hash(commands::hash::HashArgs),
     Ulid(commands::ulid::UlidArgs),
     Uuid(commands::uuid::UuidArgs),
@@ -22,10 +21,7 @@ enum Commands {
 fn main() {
     let cli = Cli::parse();
     let result = match cli.command {
-        Commands::Hello => {
-            println!("Hello, world!");
-            Ok(())
-        }
+        Commands::Hello(args) => commands::hello::run(args),
         Commands::Hash(args) => commands::hash::run(args),
         Commands::Ulid(args) => commands::ulid::run(args),
         Commands::Uuid(args) => commands::uuid::run(args),
